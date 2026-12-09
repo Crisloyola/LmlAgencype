@@ -50,10 +50,6 @@ export const metadata: Metadata = {
       "Cámaras, iluminación, audio y streaming desde S/ 50/día en Lima.",
     images: ["/lmlagency1.png"],
   },
-  icons: {
-    icon: [{ url: "/Logo.svg", type: "image/svg+xml" }],
-    shortcut: "/Logo.svg",
-  },
 };
 
 export default function AlquilerLayout({

@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     canonical: "https://lmlagencype.com",
   },
   icons: {
-    apple: "/iconlml.png",
+    apple: "/icon.png",
   },
 };
 
