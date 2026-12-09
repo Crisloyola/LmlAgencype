@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Filter, ChevronRight, CheckCircle, XCircle, ArrowLeft } from "lucide-react";
-import { EQUIPMENT, CATEGORIES, type Equipment } from "../lib/equipment-data";
+import { EQUIPMENT, CATEGORIES, type Equipment } from "@/app/lib/equipment-data";
 
 // ── WhatsApp Icon ─────────────────────────────────────────────────────────────
 function WAIcon({ size = 14 }: { size?: number }) {
@@ -32,13 +32,13 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
       transition={{ duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
       className="group relative flex flex-col bg-[#161616] border border-[#2a2a2a]
                  rounded-2xl overflow-hidden
-                 hover:border-[#B2FA03]/40 hover:shadow-[0_0_24px_rgba(178,250,3,0.07)]
+                 hover:border-[#ED1B24]/40 hover:shadow-[0_0_24px_rgba(237,27,36,0.07)]
                  transition-all duration-300"
     >
       {/* Badges row */}
       <div className="absolute top-3 left-3 z-20 flex gap-2">
         {item.isNew && (
-          <span className="bg-[#B2FA03] text-black text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">
+          <span className="bg-[#ED1B24] text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">
             Nuevo
           </span>
         )}
@@ -79,7 +79,7 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
       <div className="flex flex-col flex-1 p-4 gap-3">
         {/* Category + name */}
         <div>
-          <p className="text-[10px] text-[#B2FA03] uppercase tracking-[0.15em] font-bold mb-0.5">
+          <p className="text-[10px] text-[#ED1B24] uppercase tracking-[0.15em] font-bold mb-0.5">
             {cat?.emoji} {cat?.label}
           </p>
           <h3 className="text-white font-bold text-[15px] leading-snug">{item.name}</h3>
@@ -90,7 +90,7 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
         <div className="grid grid-cols-2 gap-x-2 gap-y-1">
           {item.specs.slice(0, 4).map((s) => (
             <span key={s.label} className="text-[10px] text-gray-400 flex items-center gap-1">
-              <span className="w-1 h-1 rounded-full bg-[#B2FA03]/60 shrink-0" />
+              <span className="w-1 h-1 rounded-full bg-[#ED1B24]/60 shrink-0" />
               {s.value}
             </span>
           ))}
@@ -105,7 +105,7 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
           <div className="w-px bg-[#2a2a2a]" />
           <div className="flex-1 text-center">
             <p className="text-[9px] text-gray-600 uppercase tracking-wider">Evento</p>
-            <p className="text-[#B2FA03] font-extrabold text-[14px]">{item.priceEvent}</p>
+            <p className="text-[#ED1B24] font-extrabold text-[14px]">{item.priceEvent}</p>
           </div>
         </div>
 
@@ -125,7 +125,7 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
             href={`/alquiler/${item.slug}`}
             className="flex-1 flex items-center justify-center gap-1.5 bg-[#1e1e1e] border border-[#33363F]
                        text-white text-[11px] font-bold py-2.5 rounded-xl
-                       hover:border-[#B2FA03]/50 hover:text-[#B2FA03] transition-all duration-200"
+                       hover:border-[#ED1B24]/50 hover:text-[#ED1B24] transition-all duration-200"
           >
             Ver ficha completa
             <ChevronRight size={12} />
@@ -139,7 +139,7 @@ function EquipCard({ item, index }: { item: Equipment; index: number }) {
             className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-bold
                         transition-all duration-200 active:scale-95 ${
                           item.available
-                            ? "bg-[#B2FA03] text-black hover:bg-lime-300"
+                            ? "bg-[#ED1B24] text-white hover:bg-lma-rojo-hondo"
                             : "bg-[#1e1e1e] border border-[#2a2a2a] text-gray-500"
                         }`}
           >
@@ -191,13 +191,13 @@ export default function AlquilerPage() {
             <ArrowLeft size={16} />
             Inicio
           </Link>
-          <Image src="/Logo.svg" alt="LML Agency" width={90} height={51} />
+          <Image src="/brand/logo-blanco.png" alt="LML Agency" width={90} height={51} />
           <a
             href="https://wa.link/7cmlp3"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-[#B2FA03] text-black text-xs font-extrabold
-                       px-3 py-2 rounded-xl hover:bg-lime-300 transition shrink-0"
+            className="flex items-center gap-2 bg-[#ED1B24] text-white text-xs font-extrabold
+                       px-3 py-2 rounded-xl hover:bg-lma-rojo-hondo transition shrink-0"
           >
             <WAIcon />
             WhatsApp
@@ -213,14 +213,14 @@ export default function AlquilerPage() {
           transition={{ duration: 0.6 }}
           className="mb-10 space-y-3"
         >
-          <span className="inline-block bg-[#B2FA03]/10 border border-[#B2FA03]/25 text-[#B2FA03]
+          <span className="inline-block bg-[#ED1B24]/10 border border-[#ED1B24]/25 text-[#ED1B24]
                            text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
             Alquiler de Equipos
           </span>
           <h1 className="text-[32px] md:text-[48px] font-extrabold text-white leading-none">
             Equipa tu producción
             <br />
-            <span className="text-[#B2FA03]">desde S/ 50 / día</span>
+            <span className="text-[#ED1B24]">desde S/ 50 / día</span>
           </h1>
           <p className="text-gray-500 text-sm max-w-lg">
             Cámaras, iluminación, audio y más — todo lo que necesitas para
@@ -235,7 +235,7 @@ export default function AlquilerPage() {
               { v: `${EQUIPMENT.filter((e) => e.isNew).length}`, l: "recientes" },
             ].map((s) => (
               <div key={s.l}>
-                <p className="text-[#B2FA03] text-xl font-extrabold">{s.v}</p>
+                <p className="text-[#ED1B24] text-xl font-extrabold">{s.v}</p>
                 <p className="text-gray-600 text-[10px] uppercase tracking-wider">{s.l}</p>
               </div>
             ))}
@@ -256,7 +256,7 @@ export default function AlquilerPage() {
               placeholder="Buscar por nombre, marca o spec..."
               className="w-full pl-9 pr-9 py-3 bg-[#161616] border border-[#2a2a2a] rounded-xl
                          text-white text-sm placeholder:text-gray-700 outline-none
-                         focus:border-[#B2FA03]/50 transition-colors"
+                         focus:border-[#ED1B24]/50 transition-colors"
             />
             {search && (
               <button
@@ -271,8 +271,8 @@ export default function AlquilerPage() {
             onClick={() => setOnlyAvailable((v) => !v)}
             className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-bold transition shrink-0 ${
               onlyAvailable
-                ? "bg-[#B2FA03] text-black border-[#B2FA03]"
-                : "bg-[#161616] text-gray-500 border-[#2a2a2a] hover:border-[#B2FA03]/30"
+                ? "bg-[#ED1B24] text-white border-[#ED1B24]"
+                : "bg-[#161616] text-gray-500 border-[#2a2a2a] hover:border-[#ED1B24]/30"
             }`}
           >
             <Filter size={13} />
@@ -291,7 +291,7 @@ export default function AlquilerPage() {
                 className={`flex items-center gap-1.5 px-4 py-3.5 text-xs font-bold whitespace-nowrap
                             shrink-0 border-b-2 -mb-px transition-all duration-200 ${
                               active
-                                ? "border-[#B2FA03] text-[#B2FA03]"
+                                ? "border-[#ED1B24] text-[#ED1B24]"
                                 : "border-transparent text-gray-600 hover:text-white"
                             }`}
               >
@@ -299,7 +299,7 @@ export default function AlquilerPage() {
                 {cat.label}
                 <span
                   className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${
-                    active ? "bg-[#B2FA03] text-black" : "bg-[#1e1e1e] text-gray-600"
+                    active ? "bg-[#ED1B24] text-white" : "bg-[#1e1e1e] text-gray-600"
                   }`}
                 >
                   {counts[cat.id] ?? 0}
@@ -318,7 +318,7 @@ export default function AlquilerPage() {
           {(search || onlyAvailable || activeCategory !== "all") && (
             <button
               onClick={() => { setSearch(""); setOnlyAvailable(false); setActiveCategory("all"); }}
-              className="text-[11px] text-[#B2FA03] hover:underline"
+              className="text-[11px] text-[#ED1B24] hover:underline"
             >
               Limpiar filtros
             </button>
@@ -347,7 +347,7 @@ export default function AlquilerPage() {
               <p className="text-gray-500 text-sm">Sin resultados para &ldquo;{search}&rdquo;</p>
               <button
                 onClick={() => { setSearch(""); setActiveCategory("all"); }}
-                className="mt-3 text-[#B2FA03] text-xs hover:underline"
+                className="mt-3 text-[#ED1B24] text-xs hover:underline"
               >
                 Ver todo
               </button>
@@ -363,7 +363,7 @@ export default function AlquilerPage() {
           transition={{ duration: 0.6 }}
           className="mt-16 bg-[#161616] border border-[#2a2a2a] rounded-2xl p-8 text-center space-y-4 relative overflow-hidden"
         >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-0.5 bg-[#B2FA03] blur-lg opacity-50" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-0.5 bg-[#ED1B24] blur-lg opacity-50" />
           <h3 className="text-xl font-extrabold text-white">¿Necesitas un paquete completo?</h3>
           <p className="text-gray-500 text-sm max-w-sm mx-auto">
             Armamos el setup ideal para tu evento: cámara, luces, audio y técnico de stream.
@@ -372,8 +372,8 @@ export default function AlquilerPage() {
             href="https://wa.link/7cmlp3"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#B2FA03] text-black font-extrabold
-                       px-6 py-3 rounded-xl hover:bg-lime-300 transition text-sm"
+            className="inline-flex items-center gap-2 bg-[#ED1B24] text-white font-extrabold
+                       px-6 py-3 rounded-xl hover:bg-lma-rojo-hondo transition text-sm"
           >
             <WAIcon />
             Consultar paquete personalizado

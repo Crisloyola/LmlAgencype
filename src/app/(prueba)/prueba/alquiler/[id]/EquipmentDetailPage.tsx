@@ -20,14 +20,14 @@ import {
   AlertTriangle,
   Wrench,
 } from "lucide-react";
-import TermsModal from "../../components/TermsModal";
+import TermsModal from "../../../components/TermsModal";
 import {
   CATEGORIES,
   getEquipmentBySlug,
   getLatestEquipment,
   getRelatedEquipment,
   type Equipment,
-} from "../../lib/equipment-data";
+} from "@/app/lib/equipment-data";
 
 // ── WhatsApp icon ─────────────────────────────────────────────────────────────
 function WAIcon({ size = 16 }: { size?: number }) {
@@ -46,8 +46,8 @@ function LatestBanner({ latest }: { latest: Equipment[] }) {
     <div className="w-full bg-[#0a0a0a] border-b border-[#1e1e1e] overflow-hidden py-2.5">
       <div className="flex items-center">
         <div className="shrink-0 flex items-center gap-2 px-4 pr-5 border-r border-[#2a2a2a] z-10 bg-[#0a0a0a]">
-          <span className="w-2 h-2 rounded-full bg-[#B2FA03] animate-pulse" />
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#B2FA03] whitespace-nowrap">
+          <span className="w-2 h-2 rounded-full bg-[#ED1B24] animate-pulse" />
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#ED1B24] whitespace-nowrap">
             Lo último
           </span>
         </div>
@@ -82,17 +82,17 @@ function LatestBanner({ latest }: { latest: Equipment[] }) {
                   </div>
 
                   <div className="flex flex-col leading-none">
-                    <span className="text-[9px] text-[#B2FA03]/70 uppercase tracking-widest">
+                    <span className="text-[9px] text-[#ED1B24]/70 uppercase tracking-widest">
                       {cat?.emoji} {cat?.label}
                     </span>
-                    <span className="text-white text-[11px] font-bold group-hover:text-[#B2FA03] transition whitespace-nowrap">
+                    <span className="text-white text-[11px] font-bold group-hover:text-[#ED1B24] transition whitespace-nowrap">
                       {item.name}
                     </span>
                     <span className="text-gray-600 text-[9px]">{item.priceDay}/día</span>
                   </div>
 
                   {item.isNew && (
-                    <span className="bg-[#B2FA03] text-black text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">
+                    <span className="bg-[#ED1B24] text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">
                       NEW
                     </span>
                   )}
@@ -142,7 +142,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <Package size={48} className="text-[#B2FA03]/20" />
+              <Package size={48} className="text-[#ED1B24]/20" />
             </div>
           )}
         </AnimatePresence>
@@ -152,14 +152,14 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
             <button
               onClick={() => setActive((v) => (v - 1 + images.length) % images.length)}
               className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 backdrop-blur
-                         flex items-center justify-center hover:bg-[#B2FA03] hover:text-black transition text-white"
+                         flex items-center justify-center hover:bg-[#ED1B24] hover:text-white transition text-white"
             >
               <ChevronLeft size={16} />
             </button>
             <button
               onClick={() => setActive((v) => (v + 1) % images.length)}
               className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 backdrop-blur
-                         flex items-center justify-center hover:bg-[#B2FA03] hover:text-black transition text-white"
+                         flex items-center justify-center hover:bg-[#ED1B24] hover:text-white transition text-white"
             >
               <ChevronRight size={16} />
             </button>
@@ -181,7 +181,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
               key={i}
               onClick={() => setActive(i)}
               className={`relative w-16 h-12 rounded-lg overflow-hidden border-2 transition ${
-                active === i ? "border-[#B2FA03]" : "border-[#2a2a2a] opacity-50 hover:opacity-80"
+                active === i ? "border-[#ED1B24]" : "border-[#2a2a2a] opacity-50 hover:opacity-80"
               }`}
             >
               {!imgErrors[i] ? (
@@ -210,7 +210,7 @@ function RelatedCard({ item }: { item: Equipment }) {
   return (
     <Link href={`/alquiler/${item.slug}`} className="group block">
       <div className="bg-[#161616] border border-[#2a2a2a] rounded-xl overflow-hidden
-                      hover:border-[#B2FA03]/40 transition-all duration-200">
+                      hover:border-[#ED1B24]/40 transition-all duration-200">
         <div className="relative aspect-[4/3] bg-[#0e0e0e] overflow-hidden">
           <img
             src={item.images[0]}
@@ -219,15 +219,15 @@ function RelatedCard({ item }: { item: Equipment }) {
             className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-400"
           />
           {item.isNew && (
-            <span className="absolute top-2 left-2 bg-[#B2FA03] text-black text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">
+            <span className="absolute top-2 left-2 bg-[#ED1B24] text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">
               NEW
             </span>
           )}
         </div>
         <div className="p-3">
-          <p className="text-[9px] text-[#B2FA03]/70 uppercase tracking-widest">{cat?.emoji} {cat?.label}</p>
+          <p className="text-[9px] text-[#ED1B24]/70 uppercase tracking-widest">{cat?.emoji} {cat?.label}</p>
           <p className="text-white text-[12px] font-bold leading-snug mt-0.5">{item.name}</p>
-          <p className="text-[#B2FA03] text-[11px] font-extrabold mt-1">{item.priceDay}<span className="text-gray-600 font-normal">/día</span></p>
+          <p className="text-[#ED1B24] text-[11px] font-extrabold mt-1">{item.priceDay}<span className="text-gray-600 font-normal">/día</span></p>
         </div>
       </div>
     </Link>
@@ -261,7 +261,7 @@ export default function EquipmentDetailPage() {
         <p className="text-white text-xl font-bold">Equipo no encontrado</p>
         <Link
           href="/alquiler"
-          className="text-[#B2FA03] text-sm flex items-center gap-1 hover:underline"
+          className="text-[#ED1B24] text-sm flex items-center gap-1 hover:underline"
         >
           <ArrowLeft size={14} /> Volver al catálogo
         </Link>
@@ -288,13 +288,13 @@ export default function EquipmentDetailPage() {
             <ArrowLeft size={14} />
             Catálogo
           </Link>
-          <Image src="/Logo.svg" alt="LML Agency" width={80} height={45} />
+          <Image src="/brand/logo-blanco.png" alt="LML Agency" width={80} height={45} />
           <a
             href={`${item.whatsappBase}?text=${waMsg}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 bg-[#B2FA03] text-black text-xs font-extrabold
-                       px-3 py-2 rounded-xl hover:bg-lime-300 transition shrink-0"
+            className="flex items-center gap-1.5 bg-[#ED1B24] text-white text-xs font-extrabold
+                       px-3 py-2 rounded-xl hover:bg-lma-rojo-hondo transition shrink-0"
           >
             <WAIcon size={13} />
             Alquilar
@@ -312,7 +312,7 @@ export default function EquipmentDetailPage() {
           <ChevronRight size={10} />
           <Link href="/alquiler" className="hover:text-white transition">Alquiler</Link>
           <ChevronRight size={10} />
-          <span className="text-[#B2FA03]">{cat?.emoji} {cat?.label}</span>
+          <span className="text-[#ED1B24]">{cat?.emoji} {cat?.label}</span>
           <ChevronRight size={10} />
           <span className="text-gray-400">{item.name}</span>
         </div>
@@ -340,11 +340,11 @@ export default function EquipmentDetailPage() {
           >
             {/* Badges + category */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] text-[#B2FA03] uppercase tracking-[0.2em] font-bold">
+              <span className="text-[10px] text-[#ED1B24] uppercase tracking-[0.2em] font-bold">
                 {cat?.emoji} {cat?.label}
               </span>
               {item.isNew && (
-                <span className="bg-[#B2FA03] text-black text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+                <span className="bg-[#ED1B24] text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full">
                   Nuevo
                 </span>
               )}
@@ -361,7 +361,7 @@ export default function EquipmentDetailPage() {
               <h1 className="text-[28px] md:text-[36px] font-extrabold text-white leading-none mb-2">
                 {item.name}
               </h1>
-              <p className="text-[#B2FA03]/80 text-sm font-medium italic">{item.tagline}</p>
+              <p className="text-[#ED1B24]/80 text-sm font-medium italic">{item.tagline}</p>
             </div>
 
             {/* Description */}
@@ -384,9 +384,9 @@ export default function EquipmentDetailPage() {
 
             {/* Pricing grid */}
             {item.priceDay === "Consultar" ? (
-              <div className="bg-[#B2FA03]/10 border border-[#B2FA03]/30 rounded-xl p-5 text-center">
+              <div className="bg-[#ED1B24]/10 border border-[#ED1B24]/30 rounded-xl p-5 text-center">
                 <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Precio de alquiler</p>
-                <p className="text-[#B2FA03] text-xl font-extrabold mb-1">Consultar disponibilidad</p>
+                <p className="text-[#ED1B24] text-xl font-extrabold mb-1">Consultar disponibilidad</p>
                 <p className="text-gray-500 text-xs">Escríbenos por WhatsApp para precio y fechas</p>
               </div>
             ) : (
@@ -402,12 +402,12 @@ export default function EquipmentDetailPage() {
                     key={p.label}
                     className={`text-center p-4 rounded-xl border ${
                       p.accent
-                        ? "bg-[#B2FA03]/10 border-[#B2FA03]/30"
+                        ? "bg-[#ED1B24]/10 border-[#ED1B24]/30"
                         : "bg-[#161616] border-[#2a2a2a]"
                     }`}
                   >
                     <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-1">{p.label}</p>
-                    <p className={`text-xl font-extrabold ${p.accent ? "text-[#B2FA03]" : "text-white"}`}>
+                    <p className={`text-xl font-extrabold ${p.accent ? "text-[#ED1B24]" : "text-white"}`}>
                       {p.price}
                     </p>
                   </div>
@@ -421,8 +421,8 @@ export default function EquipmentDetailPage() {
                 href={`${item.whatsappBase}?text=${waMsg}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 bg-[#B2FA03] text-black
-                           font-extrabold px-6 py-4 rounded-2xl hover:bg-lime-300 transition
+                className="flex-1 flex items-center justify-center gap-2 bg-[#ED1B24] text-white
+                           font-extrabold px-6 py-4 rounded-2xl hover:bg-lma-rojo-hondo transition
                            active:scale-95 text-[13px]"
               >
                 <WAIcon />
@@ -431,7 +431,7 @@ export default function EquipmentDetailPage() {
               <Link
                 href="/alquiler"
                 className="flex items-center justify-center gap-1.5 px-4 py-4 rounded-2xl border border-[#2a2a2a]
-                           text-gray-400 text-sm hover:border-[#B2FA03]/40 hover:text-white transition"
+                           text-gray-400 text-sm hover:border-[#ED1B24]/40 hover:text-white transition"
               >
                 <ArrowLeft size={14} />
                 Ver más equipos
@@ -443,7 +443,7 @@ export default function EquipmentDetailPage() {
               Al reservar, aceptas nuestros{" "}
               <button
                 onClick={() => setShowTerms(true)}
-                className="text-[#B2FA03]/70 hover:text-[#B2FA03] underline underline-offset-2 transition-colors"
+                className="text-[#ED1B24]/70 hover:text-[#ED1B24] underline underline-offset-2 transition-colors"
               >
                 términos y condiciones de alquiler
               </button>
@@ -481,7 +481,7 @@ export default function EquipmentDetailPage() {
                   className={`flex items-center gap-2 px-5 py-3.5 text-sm font-bold whitespace-nowrap
                               border-b-2 -mb-px transition-all duration-200 ${
                                 active
-                                  ? "border-[#B2FA03] text-[#B2FA03]"
+                                  ? "border-[#ED1B24] text-[#ED1B24]"
                                   : "border-transparent text-gray-600 hover:text-white"
                               }`}
                 >
@@ -536,7 +536,7 @@ export default function EquipmentDetailPage() {
                     transition={{ delay: i * 0.06 }}
                     className="flex items-center gap-3 bg-[#161616] border border-[#2a2a2a] rounded-xl p-4"
                   >
-                    <CheckCircle size={16} className="text-[#B2FA03] shrink-0" />
+                    <CheckCircle size={16} className="text-[#ED1B24] shrink-0" />
                     <span className="text-white text-sm">{inc}</span>
                   </motion.div>
                 ))}
@@ -558,8 +558,8 @@ export default function EquipmentDetailPage() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.07 }}
-                    className="flex items-center gap-1.5 bg-[#B2FA03]/10 border border-[#B2FA03]/25
-                               text-[#B2FA03] text-sm font-bold px-4 py-2 rounded-full"
+                    className="flex items-center gap-1.5 bg-[#ED1B24]/10 border border-[#ED1B24]/25
+                               text-[#ED1B24] text-sm font-bold px-4 py-2 rounded-full"
                   >
                     <Star size={11} />
                     {use}
@@ -613,8 +613,8 @@ export default function EquipmentDetailPage() {
                       transition={{ delay: i * 0.06 }}
                       className="flex gap-4 bg-[#161616] border border-[#2a2a2a] rounded-xl p-4"
                     >
-                      <div className="shrink-0 w-8 h-8 rounded-lg bg-[#B2FA03]/10 border border-[#B2FA03]/20 flex items-center justify-center mt-0.5">
-                        <Icon size={15} className="text-[#B2FA03]" />
+                      <div className="shrink-0 w-8 h-8 rounded-lg bg-[#ED1B24]/10 border border-[#ED1B24]/20 flex items-center justify-center mt-0.5">
+                        <Icon size={15} className="text-[#ED1B24]" />
                       </div>
                       <div>
                         <p className="text-white text-sm font-bold mb-1">{item.title}</p>
@@ -627,7 +627,7 @@ export default function EquipmentDetailPage() {
                 <div className="pt-2">
                   <button
                     onClick={() => setShowTerms(true)}
-                    className="flex items-center gap-2 text-xs text-[#B2FA03]/70 hover:text-[#B2FA03] transition-colors group"
+                    className="flex items-center gap-2 text-xs text-[#ED1B24]/70 hover:text-[#ED1B24] transition-colors group"
                   >
                     <ScrollText size={13} />
                     Ver términos y condiciones completos
@@ -654,7 +654,7 @@ export default function EquipmentDetailPage() {
               </h2>
               <Link
                 href="/alquiler"
-                className="text-[#B2FA03] text-xs flex items-center gap-1 hover:underline"
+                className="text-[#ED1B24] text-xs flex items-center gap-1 hover:underline"
               >
                 Ver todos <ChevronRight size={11} />
               </Link>
@@ -675,10 +675,10 @@ export default function EquipmentDetailPage() {
           transition={{ duration: 0.5 }}
           className="mt-14 bg-[#161616] border border-[#2a2a2a] rounded-2xl p-8 text-center space-y-4 relative overflow-hidden"
         >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-0.5 bg-[#B2FA03] blur-xl opacity-40" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-0.5 bg-[#ED1B24] blur-xl opacity-40" />
           <p className="text-gray-500 text-xs uppercase tracking-widest">¿Listo para alquilar?</p>
           <h3 className="text-2xl font-extrabold text-white">
-            Reserva el <span className="text-[#B2FA03]">{item.name}</span>
+            Reserva el <span className="text-[#ED1B24]">{item.name}</span>
             <br />por WhatsApp ahora
           </h3>
           <p className="text-gray-500 text-sm">
@@ -688,8 +688,8 @@ export default function EquipmentDetailPage() {
             href={`${item.whatsappBase}?text=${waMsg}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#B2FA03] text-black font-extrabold
-                       px-8 py-4 rounded-2xl hover:bg-lime-300 transition active:scale-95 text-sm"
+            className="inline-flex items-center gap-2 bg-[#ED1B24] text-white font-extrabold
+                       px-8 py-4 rounded-2xl hover:bg-lma-rojo-hondo transition active:scale-95 text-sm"
           >
             <WAIcon />
             Contactar a LML Agency
@@ -698,7 +698,7 @@ export default function EquipmentDetailPage() {
             Al reservar, aceptas nuestros{" "}
             <button
               onClick={() => setShowTerms(true)}
-              className="text-[#B2FA03]/60 hover:text-[#B2FA03] underline underline-offset-2 transition-colors"
+              className="text-[#ED1B24]/60 hover:text-[#ED1B24] underline underline-offset-2 transition-colors"
             >
               términos y condiciones
             </button>

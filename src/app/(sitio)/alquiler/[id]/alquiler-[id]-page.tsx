@@ -26,7 +26,7 @@ import {
   getLatestEquipment,
   getRelatedEquipment,
   type Equipment,
-} from "../../lib/equipment-data";
+} from "@/app/lib/equipment-data";
 
 // ── generateStaticParams (for Next.js static export) ─────────────────────────
 // Because this is a "use client" component, Next.js won't pick up
@@ -634,7 +634,7 @@ Replace the current file with:
 
 ```tsx
 // src/app/alquiler/[id]/page.tsx  ← SERVER COMPONENT (no "use client")
-import { EQUIPMENT } from "../../lib/equipment-data";
+import { EQUIPMENT } from "@/app/lib/equipment-data";
 import EquipmentDetailPage from "./EquipmentDetailPage"; // ← this file renamed
 
 export function generateStaticParams() {

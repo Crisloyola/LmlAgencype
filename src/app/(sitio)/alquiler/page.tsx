@@ -16,7 +16,7 @@ import {
   Award,
   Zap,
 } from "lucide-react";
-import { EQUIPMENT, CATEGORIES, type Equipment } from "../lib/equipment-data";
+import { EQUIPMENT, CATEGORIES, type Equipment } from "@/app/lib/equipment-data";
 
 // ── WhatsApp Icon ─────────────────────────────────────────────────────────────
 function WAIcon({ size = 14 }: { size?: number }) {

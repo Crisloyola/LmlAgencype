@@ -1,7 +1,7 @@
 // src/app/alquiler/[id]/page.tsx — SERVER COMPONENT
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EQUIPMENT, getEquipmentBySlug } from "../../lib/equipment-data";
+import { EQUIPMENT, getEquipmentBySlug } from "@/app/lib/equipment-data";
 import EquipmentDetailPage from "./EquipmentDetailPage";
 
 const siteUrl = "https://lmlagencype.com";

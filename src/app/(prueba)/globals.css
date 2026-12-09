@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lma-rojo: #ed1b24;
+  --color-lma-rojo-hondo: #b81d23;
+  --color-lma-aqua: #aae2df;
+  --color-lma-negro: #000000;
+  --color-lma-grafito: #3a3a3a;
+  --color-lma-gris: #adadad;
+  --color-lma-papel: #f2eee9;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-lma-negro text-white font-sans antialiased; }
+section[id] { scroll-margin-top: 90px; }
+::selection { background: #ed1b24; color: #fff; }
+:focus-visible { outline: 2px solid #aae2df; outline-offset: 3px; }
+
+@layer base {
+  h1, h2 { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 110%; text-transform: uppercase; }
+}
+
+@layer components {
+  .titulo { font-family: var(--font-archivo), system-ui, sans-serif; font-stretch: 110%; text-transform: uppercase; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; overflow-wrap: anywhere; text-wrap: balance; }
+  .dato { @apply font-mono text-[11px] font-bold uppercase tracking-wider; }
+  .btn-rojo, .btn-claro, .btn-linea { @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider transition; }
+  .btn-rojo { @apply bg-lma-rojo text-white hover:bg-lma-rojo-hondo; }
+  .btn-claro { @apply bg-white text-black hover:bg-lma-aqua; }
+  .btn-linea { @apply border border-current hover:bg-white hover:text-black; }
+  .tarjeta { @apply rounded-2xl border border-white/10 bg-[#111]; }
+  .muesca { border-radius: 1.25rem; }
+  .papel { @apply bg-lma-papel text-black; }
+  .contenedor { @apply mx-auto max-w-7xl px-5 md:px-8; }
+  .hoja { @apply relative rounded-t-[32px] py-20 md:py-28; }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+.barras { background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 9px, currentColor 9px 12px, transparent 12px 14px); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee var(--vel, 40s) linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .animate-pulse { animation: none; }
+}
+
+@keyframes girar { to { rotate: 360deg; } }
+.girar { animation: girar 24s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .girar { animation: none; } }
+
+/* Efectos sutiles */
+.atenuar > li { transition: opacity .35s; }
+@media (hover: hover) { .atenuar:hover > li:not(:hover) { opacity: .35; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .tarjeta-giro { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .tarjeta-giro:hover { transform: translateY(-8px) rotate(-1.2deg); }
+}
